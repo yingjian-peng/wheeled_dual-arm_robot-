@@ -1,0 +1,811 @@
+<?xml version="1.0"?>
+<robot name="sailorr1pro_description">
+
+  <!-- Ground-projected navigation frame. Keep inertia on car_link, not the root. -->
+  <link name="base_footprint" />
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="car_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+
+  <link name="car_link">
+    <visual>
+      <origin xyz="-0.259 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/car_link.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="1.00000000 1.00000000 1.00000000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.35 0 0.15" rpy="0 0 0" />
+      <geometry>
+        <box size="0.4 0.4916881 0.2" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.035573 -0.0035166 0.15072" rpy="0 0 0" />
+      <mass value="16.374" />
+      <inertia ixx="0.16106" ixy="0.0000104" ixz="-0.0004604" iyy="0.2578" iyz="-0.0000235" izz="0.39605" />
+    </inertial>
+  </link>
+
+  <link name="left_wheel_link">
+    <!-- Solid-cylinder approximation: mass=0.1 kg, radius=0.1 m, width=0.0895 m. -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.00031675" ixy="0" ixz="0"
+               iyy="0.0005" iyz="0" izz="0.00031675" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/left_wheel_link.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="1.00000000 1.00000000 1.00000000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/left_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="right_wheel_link">
+    <!-- Solid-cylinder approximation: mass=0.1 kg, radius=0.1 m, width=0.0895 m. -->
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.1" />
+      <inertia ixx="0.00031675" ixy="0" ixz="0"
+               iyy="0.0005" iyz="0" izz="0.00031675" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/right_wheel_link.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="1.00000000 1.00000000 1.00000000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/right_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="lidar_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/lidar_link.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.86275000 0.86275000 0.86275000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/lidar_link.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0001998 0.0000542 0.022032" rpy="0 0 0" />
+      <mass value="0.14189" />
+      <inertia ixx="0.0000418" ixy="0" ixz="0.0000003" iyy="0.0000451" iyz="0" izz="0.0000688" />
+    </inertial>
+  </link>
+
+  <link name="ankle_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/ankle_link.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.97647000 0.86667000 0.78431000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/ankle_link.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0000528 -0.002107 0.1769" rpy="0 0 0" />
+      <mass value="5.8111" />
+      <inertia ixx="0.12534" ixy="0.0000024" ixz="0.0000267" iyy="0.1345" iyz="-0.0000042" izz="0.011779" />
+    </inertial>
+  </link>
+
+  <link name="knee_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/knee_link.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.69804000 0.69804000 0.69804000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/knee_link.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.000009 -0.0033452 0.17117" rpy="0 0 0" />
+      <mass value="4.4463" />
+      <inertia ixx="0.087089" ixy="-0.0000002" ixz="0.0000007" iyy="0.093965" iyz="0.0001175" izz="0.0086217" />
+    </inertial>
+  </link>
+
+  <link name="hip_pitch_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/hip_pitch_link.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.77647000 0.75686000 0.73725000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/hip_pitch_link.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0000017 -0.0079679 0.0089249" rpy="0 0 0" />
+      <mass value="1.5354" />
+      <inertia ixx="0.0088604" ixy="0.0000002" ixz="0" iyy="0.0099911" iyz="-0.0001342" izz="0.00822" />
+    </inertial>
+  </link>
+
+  <link name="body_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/body_link.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.97647000 0.86667000 0.78431000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/body_link.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0040234 -0.044629 0.13726" rpy="0 0 0" />
+      <mass value="4.8131" />
+      <inertia ixx="0.039501" ixy="-0.0000061" ixz="0.0001241" iyy="0.035038" iyz="0.001642" izz="0.019477" />
+    </inertial>
+  </link>
+
+  <link name="llink1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink1.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink1.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0023951 -0.000001 0.065966" rpy="0 0 0" />
+      <mass value="1.4124" />
+      <inertia ixx="0.0031035" ixy="0.0000002" ixz="0.0001108" iyy="0.0026164" iyz="0.0000007" izz="0.002434" />
+    </inertial>
+  </link>
+
+  <link name="llink2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink2.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink2.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0013936 0.096132 0.0004798" rpy="0 0 0" />
+      <mass value="1.6581" />
+      <inertia ixx="0.005703" ixy="0.0000266" ixz="-0.0000275" iyy="0.0027847" iyz="0.0010022" izz="0.0060924" />
+    </inertial>
+  </link>
+
+  <link name="llink3">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink3.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink3.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.004155 0.0024908 0.12318" rpy="0 0 0" />
+      <mass value="1.1621" />
+      <inertia ixx="0.003414" ixy="0.0000045" ixz="0.0000377" iyy="0.0033085" iyz="0.0000681" izz="0.001692" />
+    </inertial>
+  </link>
+
+  <link name="llink4">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink4.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink4.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0000009 0.097887 0.020516" rpy="0 0 0" />
+      <mass value="0.95974" />
+      <inertia ixx="0.00259" ixy="0" ixz="0.0000001" iyy="0.0012326" iyz="0.0004945" izz="0.0027166" />
+    </inertial>
+  </link>
+
+  <link name="llink5">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink5.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink5.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0002323 0.0025197 0.06372" rpy="0 0 0" />
+      <mass value="0.6999" />
+      <inertia ixx="0.0008436" ixy="-0.0000108" ixz="0.0000009" iyy="0.0009682" iyz="-0.0000109" izz="0.0007647" />
+    </inertial>
+  </link>
+
+  <link name="llink6">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink6.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink6.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0025325 0.079865 0.01198" rpy="0 0 0" />
+      <mass value="0.73351" />
+      <inertia ixx="0.0014957" ixy="0.0000234" ixz="-0.0000107" iyy="0.0008206" iyz="0.0002326" izz="0.0013415" />
+    </inertial>
+  </link>
+
+  <link name="llink7">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink7.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/llink7.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0000029 0.045008 0.020641" rpy="0 0 0" />
+      <mass value="0.20993" />
+      <inertia ixx="0.0003652" ixy="0" ixz="0" iyy="0.0001996" iyz="0.0001178" izz="0.0003386" />
+    </inertial>
+  </link>
+
+  <link name="lee_link">
+    <inertial>
+      <origin xyz="-0.047994 -0.24132 0.024178" rpy="0 0 0" />
+      <mass value="0" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+
+  <link name="rlink1">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink1.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink1.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0023951 0.000001 0.065966" rpy="0 0 0" />
+      <mass value="1.4124" />
+      <inertia ixx="0.0031035" ixy="0.0000002" ixz="-0.0001108" iyy="0.0026164" iyz="-0.0000007" izz="0.002434" />
+    </inertial>
+  </link>
+
+  <link name="rlink2">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink2.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink2.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0014346 -0.096001 0.0003877" rpy="0 0 0" />
+      <mass value="1.6569" />
+      <inertia ixx="0.0057007" ixy="-0.000114" ixz="0.0000063" iyy="0.0027845" iyz="-0.000996" izz="0.0060941" />
+    </inertial>
+  </link>
+
+  <link name="rlink3">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink3.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink3.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.004149 -0.0024887 0.12315" rpy="0 0 0" />
+      <mass value="1.1617" />
+      <inertia ixx="0.0034137" ixy="-0.0000046" ixz="0.0000384" iyy="0.0033081" iyz="-0.0000679" izz="0.0016922" />
+    </inertial>
+  </link>
+
+  <link name="rlink4">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink4.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink4.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0000009 -0.097887 0.020516" rpy="0 0 0" />
+      <mass value="0.95974" />
+      <inertia ixx="0.00259" ixy="0" ixz="-0.0000001" iyy="0.0012326" iyz="-0.0004945" izz="0.0027166" />
+    </inertial>
+  </link>
+
+  <link name="rlink5">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink5.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink5.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.0000118 -0.0025304 0.06372" rpy="0 0 0" />
+      <mass value="0.6999" />
+      <inertia ixx="0.0008427" ixy="0.0000002" ixz="0" iyy="0.0009691" iyz="0.0000109" izz="0.0007647" />
+    </inertial>
+  </link>
+
+  <link name="rlink6">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink6.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink6.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.079866 -0.0025323 0.011952" rpy="0 0 0" />
+      <mass value="0.73349" />
+      <inertia ixx="0.0008205" ixy="0.0000234" ixz="0.0002321" iyy="0.0014957" iyz="-0.0000101" izz="0.0013414" />
+    </inertial>
+  </link>
+
+  <link name="rlink7">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink7.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.75294000 0.75294000 0.75294000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/rlink7.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.045008 0.0000031 0.020641" rpy="0 0 0" />
+      <mass value="0.20993" />
+      <inertia ixx="0.0001996" ixy="0" ixz="0.0001178" iyy="0.0003652" iyz="0" izz="0.0003386" />
+    </inertial>
+  </link>
+
+  <link name="ree_link">
+    <inertial>
+      <origin xyz="-0.047994 0.24767 0.024178" rpy="0 0 0" />
+      <mass value="0" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+  </link>
+
+  <link name="head_yaw_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/head_yaw.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.89804000 0.91765000 0.92941000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/head_yaw.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="-0.0000437 0.0018202 0.041927" rpy="0 0 0" />
+      <mass value="0.44056" />
+      <inertia ixx="0.0002189" ixy="0" ixz="-0.0000006" iyy="0.0002434" iyz="-0.0000004" izz="0.0002062" />
+    </inertial>
+  </link>
+
+  <link name="head_pitch_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/head_pitch_link.STL" />
+      </geometry>
+      <material name="link_color">
+        <color rgba="0.77647000 0.75686000 0.73725000 1.00000000"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://sailorr1pro_description/meshes/head_pitch_link.STL" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.011675 0.0001769 0.055388" rpy="0 0 0" />
+      <mass value="0.54402" />
+      <inertia ixx="0.0017306" ixy="-0.0000003" ixz="0.0000523" iyy="0.0009066" iyz="0" izz="0.002311" />
+    </inertial>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="car_link" />
+    <child link="left_wheel_link" />
+    <origin xyz="0 0.2125 0.1" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="30" velocity="12.56" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="car_link" />
+    <child link="right_wheel_link" />
+    <origin xyz="0 -0.2125 0.1" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit effort="30" velocity="12.56" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="car_link" />
+    <child link="lidar_link" />
+    <origin xyz="0.04 -0.0000605 0.19727" rpy="0 0.2618 0" />
+  </joint>
+
+  <joint name="ankle_joint" type="revolute">
+    <parent link="car_link" />
+    <child link="ankle_link" />
+    <origin xyz="-0.3295 0 0.355" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="300" velocity="3.14" />
+  </joint>
+
+  <joint name="knee_joint" type="revolute">
+    <parent link="ankle_link" />
+    <child link="knee_link" />
+    <origin xyz="0 0 0.375" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.09" upper="2.09" effort="300" velocity="3.14" />
+  </joint>
+
+  <joint name="hip_pitch_joint" type="revolute">
+    <parent link="knee_link" />
+    <child link="hip_pitch_link" />
+    <origin xyz="0 0 0.365" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.57" upper="1.57" effort="300" velocity="3.14" />
+  </joint>
+
+  <joint name="hip_yaw_joint" type="revolute">
+    <parent link="hip_pitch_link" />
+    <child link="body_link" />
+    <origin xyz="0 0 0.122" rpy="0 0 0" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.14" upper="3.14" effort="300" velocity="3.14" />
+  </joint>
+
+  <joint name="ljoint1" type="revolute">
+    <parent link="body_link" />
+    <child link="llink1" />
+    <origin xyz="0 0.155 0.24" rpy="1.5708 0 -3.1416" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="300" velocity="6.28" />
+  </joint>
+
+  <joint name="ljoint2" type="revolute">
+    <parent link="llink1" />
+    <child link="llink2" />
+    <origin xyz="0 0 0.088" rpy="-3.1416 1.4835 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.1" upper="3.14" effort="300" velocity="6.28" />
+  </joint>
+
+  <joint name="ljoint3" type="revolute">
+    <parent link="llink2" />
+    <child link="llink3" />
+    <origin xyz="0 0.205 0" rpy="-1.5708 -0.087266 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="200" velocity="6.28" />
+  </joint>
+
+  <joint name="ljoint4" type="revolute">
+    <parent link="llink3" />
+    <child link="llink4" />
+    <origin xyz="0 0 0.165" rpy="1.5708 0 -1.4835" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.3" upper="1.4" effort="200" velocity="6.28" />
+  </joint>
+
+  <joint name="ljoint5" type="revolute">
+    <parent link="llink4" />
+    <child link="llink5" />
+    <origin xyz="0 0.165 0.0015" rpy="1.5708 -1.4835 3.1416" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="6.28" />
+  </joint>
+
+  <joint name="ljoint6" type="revolute">
+    <parent link="llink5" />
+    <child link="llink6" />
+    <origin xyz="0 0 0.08" rpy="1.5708 0 -3.0543" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.4" upper="1.4" effort="100" velocity="6.28" />
+  </joint>
+
+  <joint name="ljoint7" type="revolute">
+    <parent link="llink6" />
+    <child link="llink7" />
+    <origin xyz="0 0.095 0" rpy="1.5743 -1.5708 -1.5744" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.65" upper="1.65" effort="100" velocity="6.28" />
+  </joint>
+
+  <joint name="ljoint8" type="fixed">
+    <parent link="llink7" />
+    <child link="lee_link" />
+    <origin xyz="0 0.0825 0" rpy="1.4835 0 1.5708" />
+  </joint>
+
+  <joint name="rjoint1" type="revolute">
+    <parent link="body_link" />
+    <child link="rlink1" />
+    <origin xyz="0 -0.155 0.24" rpy="1.5708 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="300" velocity="6.28" />
+  </joint>
+
+  <joint name="rjoint2" type="revolute">
+    <parent link="rlink1" />
+    <child link="rlink2" />
+    <origin xyz="0 0 0.088" rpy="0 1.5708 0" />
+    <axis xyz="0.087156 0 0.99619" />
+    <limit lower="-3.14" upper="0.1" effort="300" velocity="6.28" />
+  </joint>
+
+  <joint name="rjoint3" type="revolute">
+    <parent link="rlink2" />
+    <child link="rlink3" />
+    <origin xyz="0 -0.205 0" rpy="1.5708 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="200" velocity="6.28" />
+  </joint>
+
+  <joint name="rjoint4" type="revolute">
+    <parent link="rlink3" />
+    <child link="rlink4" />
+    <origin xyz="0 0 0.165" rpy="-1.5708 0 1.4835" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.4" upper="2.3" effort="200" velocity="6.28" />
+  </joint>
+
+  <joint name="rjoint5" type="revolute">
+    <parent link="rlink4" />
+    <child link="rlink5" />
+    <origin xyz="0 -0.165 0.0015" rpy="1.5708 -1.5708 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.14" upper="3.14" effort="100" velocity="6.28" />
+  </joint>
+
+  <joint name="rjoint6" type="revolute">
+    <parent link="rlink5" />
+    <child link="rlink6" />
+    <origin xyz="0 0 0.08" rpy="1.5708 -1.5708 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.4" upper="1.4" effort="100" velocity="6.28" />
+  </joint>
+
+  <joint name="rjoint7" type="revolute">
+    <parent link="rlink6" />
+    <child link="rlink7" />
+    <origin xyz="0.095 0 0" rpy="1.5708 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.65" upper="0.65" effort="100" velocity="6.28" />
+  </joint>
+
+  <joint name="rjoint8" type="fixed">
+    <parent link="rlink7" />
+    <child link="ree_link" />
+    <origin xyz="0.0825 0 0" rpy="-1.4835299 0 0" />
+  </joint>
+
+  <joint name="head_yaw_joint" type="revolute">
+    <parent link="body_link" />
+    <child link="head_yaw_link" />
+    <origin xyz="0 0 0.347" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3" upper="3" effort="10" velocity="10" />
+  </joint>
+
+  <joint name="head_pitch_joint" type="revolute">
+    <parent link="head_yaw_link" />
+    <child link="head_pitch_link" />
+    <origin xyz="0 0 0.062" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.524" upper="0.524" effort="10" velocity="10" />
+  </joint>
+
+  <!-- Camera optical mounting frames imported from the updated URDF. -->
+  <link name="rcam_link" />
+  <link name="lcam_link" />
+  <link name="body_cam_link" />
+  <link name="head_cam_link" />
+
+  <joint name="rcam" type="fixed">
+    <parent link="ree_link" />
+    <child link="rcam_link" />
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+  </joint>
+
+  <joint name="lcam" type="fixed">
+    <parent link="lee_link" />
+    <child link="lcam_link" />
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+  </joint>
+
+  <joint name="body_cam" type="fixed">
+    <parent link="body_link" />
+    <child link="body_cam_link" />
+    <origin xyz="0.13 0 0.18" rpy="0 0.3490659 0" />
+  </joint>
+
+  <joint name="head_cam" type="fixed">
+    <parent link="head_pitch_link" />
+    <child link="head_cam_link" />
+    <origin xyz="0.09 0 0.12" rpy="0 0 0" />
+  </joint>
+
+</robot>

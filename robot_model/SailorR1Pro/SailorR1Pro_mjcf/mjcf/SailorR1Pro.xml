@@ -1,0 +1,184 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="SailorR1Pro">
+  <compiler angle="radian" />
+  <option timestep="0.002" integrator="implicitfast" />
+  <asset>
+    <mesh name="left_wheel_link" content_type="model/stl" file="../meshes/left_wheel_link.STL" />
+    <mesh name="right_wheel_link" content_type="model/stl" file="../meshes/right_wheel_link.STL" />
+    <mesh name="lidar_link" content_type="model/stl" file="../meshes/lidar_link.STL" />
+    <mesh name="ankle_link" content_type="model/stl" file="../meshes/ankle_link.STL" />
+    <mesh name="knee_link" content_type="model/stl" file="../meshes/knee_link.STL" />
+    <mesh name="hip_pitch_link" content_type="model/stl" file="../meshes/hip_pitch_link.STL" />
+    <mesh name="body_link" content_type="model/stl" file="../meshes/body_link.STL" />
+    <mesh name="llink1" content_type="model/stl" file="../meshes/llink1.STL" />
+    <mesh name="llink2" content_type="model/stl" file="../meshes/llink2.STL" />
+    <mesh name="llink3" content_type="model/stl" file="../meshes/llink3.STL" />
+    <mesh name="llink4" content_type="model/stl" file="../meshes/llink4.STL" />
+    <mesh name="llink5" content_type="model/stl" file="../meshes/llink5.STL" />
+    <mesh name="llink6" content_type="model/stl" file="../meshes/llink6.STL" />
+    <mesh name="llink7" content_type="model/stl" file="../meshes/llink7.STL" />
+    <mesh name="rlink1" content_type="model/stl" file="../meshes/rlink1.STL" />
+    <mesh name="rlink2" content_type="model/stl" file="../meshes/rlink2.STL" />
+    <mesh name="rlink3" content_type="model/stl" file="../meshes/rlink3.STL" />
+    <mesh name="rlink4" content_type="model/stl" file="../meshes/rlink4.STL" />
+    <mesh name="rlink5" content_type="model/stl" file="../meshes/rlink5.STL" />
+    <mesh name="rlink6" content_type="model/stl" file="../meshes/rlink6.STL" />
+    <mesh name="rlink7" content_type="model/stl" file="../meshes/rlink7.STL" />
+    <mesh name="head_yaw" content_type="model/stl" file="../meshes/head_yaw.STL" />
+    <mesh name="head_pitch_link" content_type="model/stl" file="../meshes/head_pitch_link.STL" />
+    <mesh name="car_link" file="../meshes/car_link.STL" />
+    <texture type="skybox" builtin="gradient" rgb1="0.18 0.28 0.40" rgb2="0.03 0.05 0.08" width="512" height="3072" />
+    <texture name="scene_ground_tex" type="2d" builtin="checker" rgb1="0.13 0.20 0.30" rgb2="0.07 0.11 0.17" width="512" height="512" />
+    <material name="scene_ground_mat" texture="scene_ground_tex" texrepeat="8 8" texuniform="true" rgba="1 1 1 1" specular="0.08" shininess="0.15" reflectance="0.10" />
+  </asset>
+  <worldbody>
+    <geom name="scene_floor" type="plane" pos="0 0 0" size="0 0 1" material="scene_ground_mat" contype="0" conaffinity="0" />
+    <body name="left_wheel_link" pos="0 0.2125 0.1">
+      <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.1" diaginertia="0.0005 0.00031675 0.00031675" />
+      <joint name="left_wheel_joint" pos="0 0 0" axis="0 1 0" actuatorfrcrange="-30 30" damping="0.2" frictionloss="0.02" />
+      <geom pos="0 0 0" quat="1 0 0 0" name="visual_left_wheel_link_0" type="mesh" mesh="left_wheel_link" rgba="1.00000000 1.00000000 1.00000000 1.00000000" contype="0" conaffinity="0" group="0" />
+    </body>
+    <body name="right_wheel_link" pos="0 -0.2125 0.1">
+      <inertial pos="0 0 0" quat="0.707107 0 0 0.707107" mass="0.1" diaginertia="0.0005 0.00031675 0.00031675" />
+      <joint name="right_wheel_joint" pos="0 0 0" axis="0 -1 0" actuatorfrcrange="-30 30" damping="0.2" frictionloss="0.02" />
+      <geom pos="0 0 0" quat="1 0 0 0" name="visual_right_wheel_link_0" type="mesh" mesh="right_wheel_link" rgba="1.00000000 1.00000000 1.00000000 1.00000000" contype="0" conaffinity="0" group="0" />
+    </body>
+    <body name="ankle_link" pos="-0.3295 0 0.355">
+      <inertial pos="5.28e-05 -0.002107 0.1769" quat="0.707199 -9.52184e-05 -7.10369e-05 0.707014" mass="5.8111" diaginertia="0.1345 0.12534 0.011779" />
+      <joint name="ankle_joint" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-300 300" damping="10" frictionloss="20" />
+      <body name="knee_link" pos="0 0 0.375">
+        <inertial pos="9e-06 -0.0033452 0.17117" quat="0.707096 0.000483606 -0.000489931 0.707117" mass="4.4463" diaginertia="0.0939652 0.087089 0.00862154" />
+        <joint name="knee_joint" pos="0 0 0" axis="0 1 0" range="-2.09 2.09" actuatorfrcrange="-300 300" damping="10" frictionloss="20" />
+        <body name="hip_pitch_link" pos="0 0 0.365">
+          <inertial pos="1.7e-06 -0.0079679 0.0089249" quat="0.706668 -0.0265914 0.0265704 0.706546" mass="1.5354" diaginertia="0.0100012 0.0088604 0.00820989" />
+          <joint name="hip_pitch_joint" pos="0 0 0" axis="0 1 0" range="-1.57 1.57" actuatorfrcrange="-300 300" damping="10" frictionloss="20" />
+          <body name="body_link" pos="0 0 0.122">
+            <inertial pos="-0.0040234 -0.044629 0.13726" quat="0.998644 0.0519697 -0.00310851 0.000633162" mass="4.8131" diaginertia="0.0395018 0.0352094 0.0193049" />
+            <joint name="hip_yaw_joint" pos="0 0 0" axis="0 0 -1" range="-3.14 3.14" actuatorfrcrange="-300 300" damping="10" frictionloss="20" />
+            <body name="llink1" pos="0 0.155 0.24" quat="-2.59734e-06 -2.59735e-06 -0.707108 -0.707105">
+              <inertial pos="-0.0023951 -1e-06 0.065966" quat="0.996807 0.00161629 -0.0798254 0.000436231" mass="1.4124" diaginertia="0.00312136 0.0026164 0.00241614" />
+              <joint name="ljoint1" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" actuatorfrcrange="-300 300" damping="0.8" frictionloss="2" />
+              <body name="llink2" pos="0 0 0.088" quat="-2.70821e-06 -0.737287 -2.48154e-06 0.675579">
+                <inertial pos="0.0013936 0.096132 0.0004798" quat="0.552839 0.424196 -0.430717 0.573506" mass="1.6581" diaginertia="0.00637292 0.00570278 0.0025044" />
+                <joint name="ljoint2" pos="0 0 0" axis="0 0 1" range="-0.1 3.14" actuatorfrcrange="-300 300" damping="0.8" frictionloss="2" />
+                <body name="llink3" pos="0 0.205 0" quat="0.706432 -0.706435 -0.0308433 -0.0308435">
+                  <inertial pos="-0.004155 0.0024908 0.12318" quat="0.9993 0.0206446 -0.0114632 0.0290045" mass="1.1621" diaginertia="0.00341517 0.00331101 0.00168832" />
+                  <joint name="ljoint3" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" actuatorfrcrange="-200 200" damping="0.8" frictionloss="2" />
+                  <body name="llink4" pos="0 0 0.165" quat="0.52134 0.521342 -0.477708 -0.477706">
+                    <inertial pos="-9e-07 0.097887 0.020516" quat="0.567929 0.421461 -0.421326 0.567725" mass="0.95974" diaginertia="0.00286628 0.00259 0.00108292" />
+                    <joint name="ljoint4" pos="0 0 0" axis="0 0 1" range="-2.3 1.4" actuatorfrcrange="-200 200" damping="0.8" frictionloss="2" />
+                    <body name="llink5" pos="0 0.165 0.0015" quat="-0.477709 0.477704 0.521344 0.521338">
+                      <inertial pos="-0.0002323 0.0025197 0.06372" quat="0.675892 -0.0194706 0.0181918 0.736518" mass="0.6999" diaginertia="0.000969713 0.000842671 0.000764117" />
+                      <joint name="ljoint5" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" actuatorfrcrange="-100 100" damping="0.8" frictionloss="2" />
+                      <body name="llink6" pos="0 0 0.08" quat="0.0308528 0.0308529 -0.706435 -0.706432">
+                        <inertial pos="-0.0025325 0.079865 0.01198" quat="0.823511 0.566915 0.0208887 -0.000745566" mass="0.73351" diaginertia="0.0014966 0.0014302 0.000730993" />
+                        <joint name="ljoint6" pos="0 0 0" axis="0 0 1" range="-1.4 1.4" actuatorfrcrange="-100 100" damping="0.8" frictionloss="2" />
+                        <body name="llink7" pos="0 0.095 0" quat="0.707107 -3.6654e-05 -0.707107 -3.40567e-05">
+                          <inertial pos="-2.9e-06 0.045008 0.020641" quat="0.611538 0.354995 -0.354995 0.611538" mass="0.20993" diaginertia="0.000405874 0.0003652 0.000132326" />
+                          <joint name="ljoint7" pos="0 0 0" axis="0 0 1" range="-0.65 1.65" actuatorfrcrange="-100 100" damping="0.8" frictionloss="2" />
+                          <body name="lee_link" pos="0 0.0825 0" quat="0.5213399802 0.4777057551 0.4777075098 0.5213418952" />
+                          <geom pos="0 0 0" quat="1 0 0 0" name="visual_llink7_0" type="mesh" mesh="llink7" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                        </body>
+                        <geom pos="0 0 0" quat="1 0 0 0" name="visual_llink6_0" type="mesh" mesh="llink6" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                      </body>
+                      <geom pos="0 0 0" quat="1 0 0 0" name="visual_llink5_0" type="mesh" mesh="llink5" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                    </body>
+                    <geom pos="0 0 0" quat="1 0 0 0" name="visual_llink4_0" type="mesh" mesh="llink4" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                  </body>
+                  <geom pos="0 0 0" quat="1 0 0 0" name="visual_llink3_0" type="mesh" mesh="llink3" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                </body>
+                <geom pos="0 0 0" quat="1 0 0 0" name="visual_llink2_0" type="mesh" mesh="llink2" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+              </body>
+              <geom pos="0 0 0" quat="1 0 0 0" name="visual_llink1_0" type="mesh" mesh="llink1" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+            </body>
+            <body name="rlink1" pos="0 -0.155 0.24" quat="0.707105 0.707108 0 0">
+              <inertial pos="0.0023951 1e-06 0.065966" quat="0.996807 -0.00161629 0.0798254 0.000436231" mass="1.4124" diaginertia="0.00312136 0.0026164 0.00241614" />
+              <joint name="rjoint1" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" actuatorfrcrange="-300 300" damping="0.8" frictionloss="2" />
+              <body name="rlink2" pos="0 0 0.088" quat="0.707105 0 0.707108 0">
+                <inertial pos="0.0014346 -0.096001 0.0003877" quat="0.448719 0.570919 -0.554637 0.406303" mass="1.6569" diaginertia="0.00637272 0.00570236 0.00250422" />
+                <joint name="rjoint2" pos="0 0 0" axis="0.0871564 0 0.996195" range="-3.14 0.1" actuatorfrcrange="-300 300" damping="0.8" frictionloss="2" />
+                <body name="rlink3" pos="0 -0.205 0" quat="0.707105 0.707108 0 0">
+                  <inertial pos="-0.004149 -0.0024887 0.12315" quat="0.999283 -0.0205768 -0.0116775 -0.029555" mass="1.1617" diaginertia="0.00341491 0.00331058 0.00168851" />
+                  <joint name="rjoint3" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" actuatorfrcrange="-200 200" damping="0.8" frictionloss="2" />
+                  <body name="rlink4" pos="0 0 0.165" quat="0.52134 -0.521342 -0.477708 0.477706">
+                    <inertial pos="9e-07 -0.097887 0.020516" quat="0.421326 0.567725 -0.567929 0.421461" mass="0.95974" diaginertia="0.00286628 0.00259 0.00108292" />
+                    <joint name="rjoint4" pos="0 0 0" axis="0 0 1" range="-1.4 2.3" actuatorfrcrange="-200 200" damping="0.8" frictionloss="2" />
+                    <body name="rlink5" pos="0 -0.165 0.0015" quat="0.499998 0.5 -0.5 0.500002">
+                      <inertial pos="1.18e-05 -0.0025304 0.06372" quat="0.707412 0.0188432 -0.0187182 0.706302" mass="0.6999" diaginertia="0.00096968 0.0008427 0.00076412" />
+                      <joint name="rjoint5" pos="0 0 0" axis="0 0 1" range="-3.14 3.14" actuatorfrcrange="-100 100" damping="0.8" frictionloss="2" />
+                      <body name="rlink6" pos="0 0 0.08" quat="0.499998 0.5 -0.5 0.500002">
+                        <inertial pos="0.079866 -0.0025323 0.011952" quat="0.414114 0.584045 0.580347 0.388071" mass="0.73349" diaginertia="0.00149657 0.00142979 0.00073124" />
+                        <joint name="rjoint6" pos="0 0 0" axis="0 0 1" range="-1.4 1.4" actuatorfrcrange="-100 100" damping="0.8" frictionloss="2" />
+                        <body name="rlink7" pos="0.095 0 0" quat="0.707105 0.707108 0 0">
+                          <inertial pos="0.045008 3.1e-06 0.020641" quat="0 0.864845 0 0.502039" mass="0.20993" diaginertia="0.000405874 0.0003652 0.000132326" />
+                          <joint name="rjoint7" pos="0 0 0" axis="0 0 1" range="-1.65 0.65" actuatorfrcrange="-100 100" damping="0.8" frictionloss="2" />
+                          <body name="ree_link" pos="0.0825 0 0" quat="0.7372773247 -0.6755902208 0 0" />
+                          <geom pos="0 0 0" quat="1 0 0 0" name="visual_rlink7_0" type="mesh" mesh="rlink7" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                        </body>
+                        <geom pos="0 0 0" quat="1 0 0 0" name="visual_rlink6_0" type="mesh" mesh="rlink6" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                      </body>
+                      <geom pos="0 0 0" quat="1 0 0 0" name="visual_rlink5_0" type="mesh" mesh="rlink5" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                    </body>
+                    <geom pos="0 0 0" quat="1 0 0 0" name="visual_rlink4_0" type="mesh" mesh="rlink4" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                  </body>
+                  <geom pos="0 0 0" quat="1 0 0 0" name="visual_rlink3_0" type="mesh" mesh="rlink3" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+                </body>
+                <geom pos="0 0 0" quat="1 0 0 0" name="visual_rlink2_0" type="mesh" mesh="rlink2" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+              </body>
+              <geom pos="0 0 0" quat="1 0 0 0" name="visual_rlink1_0" type="mesh" mesh="rlink1" rgba="0.75294000 0.75294000 0.75294000 1.00000000" contype="0" conaffinity="0" group="0" />
+            </body>
+            <body name="head_yaw_link" pos="0 0 0.347">
+              <inertial pos="-4.37e-05 0.0018202 0.041927" quat="0.707083 0.0128457 0.0204443 0.706718" mass="0.44056" diaginertia="0.000243404 0.000218928 0.000206167" />
+              <joint name="head_yaw_joint" pos="0 0 0" axis="0 0 1" range="-3 3" actuatorfrcrange="-10 10" damping="0.15" frictionloss="0.01" />
+              <body name="head_pitch_link" pos="0 0 0.062">
+                <inertial pos="0.011675 0.0001769 0.055388" quat="0.521875 0.521694 -0.477314 0.47713" mass="0.54402" diaginertia="0.00231568 0.00172592 0.0009066" />
+                <joint name="head_pitch_joint" pos="0 0 0" axis="0 1 0" range="-0.524 0.524" actuatorfrcrange="-10 10" damping="0.15" frictionloss="0.01" />
+                <geom pos="0 0 0" quat="1 0 0 0" name="visual_head_pitch_link_0" type="mesh" mesh="head_pitch_link" rgba="0.77647000 0.75686000 0.73725000 1.00000000" contype="0" conaffinity="0" group="0" />
+              </body>
+              <geom pos="0 0 0" quat="1 0 0 0" name="visual_head_yaw_link_0" type="mesh" mesh="head_yaw" rgba="0.89804000 0.91765000 0.92941000 1.00000000" contype="0" conaffinity="0" group="0" />
+            </body>
+            <geom pos="0 0 0" quat="1 0 0 0" name="visual_body_link_0" type="mesh" mesh="body_link" rgba="0.97647000 0.86667000 0.78431000 1.00000000" contype="0" conaffinity="0" group="0" />
+          </body>
+          <geom pos="0 0 0" quat="1 0 0 0" name="visual_hip_pitch_link_0" type="mesh" mesh="hip_pitch_link" rgba="0.77647000 0.75686000 0.73725000 1.00000000" contype="0" conaffinity="0" group="0" />
+        </body>
+        <geom pos="0 0 0" quat="1 0 0 0" name="visual_knee_link_0" type="mesh" mesh="knee_link" rgba="0.69804000 0.69804000 0.69804000 1.00000000" contype="0" conaffinity="0" group="0" />
+      </body>
+      <geom pos="0 0 0" quat="1 0 0 0" name="visual_ankle_link_0" type="mesh" mesh="ankle_link" rgba="0.97647000 0.86667000 0.78431000 1.00000000" contype="0" conaffinity="0" group="0" />
+    </body>
+    <geom pos="-0.259 0 0" quat="1 0 0 0" name="visual_car_link_0" type="mesh" mesh="car_link" rgba="1.00000000 1.00000000 1.00000000 1.00000000" contype="0" conaffinity="0" group="0" />
+    <geom pos="0.04 -6.05e-05 0.19727" quat="0.991445 0 0.130526 0" name="visual_lidar_link_0" type="mesh" mesh="lidar_link" rgba="0.86275000 0.86275000 0.86275000 1.00000000" contype="0" conaffinity="0" group="0" />
+    <light name="scene_key_light" pos="2.4 -2.0 3.4" dir="-0.40 0.28 -1.0" directional="true" castshadow="false" diffuse="0.75 0.72 0.68" specular="0.08 0.08 0.08" />
+    <light name="scene_fill_light" pos="-1.8 2.2 2.5" dir="0.25 -0.35 -1.0" directional="true" castshadow="false" diffuse="0.20 0.28 0.36" specular="0 0 0" />
+    <camera name="overview" pos="2.8 -2.4 1.7" xyaxes="0.66 0.75 0 -0.26 0.23 0.94" />
+  </worldbody>
+  <visual>
+    <headlight ambient="0.18 0.18 0.18" diffuse="0.28 0.28 0.28" specular="0.03 0.03 0.03" />
+    <rgba haze="0.07 0.10 0.14 1" />
+    <global offwidth="1920" offheight="1080" />
+  </visual>
+  <statistic center="0 0 0.65" extent="2.8" />
+  <actuator>
+    <velocity name="left_wheel_joint_velocity" joint="left_wheel_joint" kv="14" />
+    <velocity name="right_wheel_joint_velocity" joint="right_wheel_joint" kv="14" />
+    <position name="ankle_joint_position" joint="ankle_joint" kp="6000" kv="268" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-5000 5000" />
+    <position name="knee_joint_position" joint="knee_joint" kp="6000" kv="268" ctrllimited="true" ctrlrange="-2.09 2.09" forcelimited="true" forcerange="-5000 5000" />
+    <position name="hip_pitch_joint_position" joint="hip_pitch_joint" kp="6000" kv="268" ctrllimited="true" ctrlrange="-1.57 1.57" forcelimited="true" forcerange="-5000 5000" />
+    <position name="hip_yaw_joint_position" joint="hip_yaw_joint" kp="3000" kv="190" ctrllimited="true" ctrlrange="-3.14 3.14" forcelimited="true" forcerange="-300 300" />
+    <position name="head_yaw_joint_position" joint="head_yaw_joint" kp="500" kv="45" ctrllimited="true" ctrlrange="-3 3" forcelimited="true" forcerange="-10 10" />
+    <position name="head_pitch_joint_position" joint="head_pitch_joint" kp="500" kv="45" ctrllimited="true" ctrlrange="-0.524 0.524" forcelimited="true" forcerange="-10 10" />
+    <motor name="ljoint1_torque" joint="ljoint1" ctrllimited="true" ctrlrange="-300 300" />
+    <motor name="ljoint2_torque" joint="ljoint2" ctrllimited="true" ctrlrange="-300 300" />
+    <motor name="ljoint3_torque" joint="ljoint3" ctrllimited="true" ctrlrange="-200 200" />
+    <motor name="ljoint4_torque" joint="ljoint4" ctrllimited="true" ctrlrange="-200 200" />
+    <motor name="ljoint5_torque" joint="ljoint5" ctrllimited="true" ctrlrange="-100 100" />
+    <motor name="ljoint6_torque" joint="ljoint6" ctrllimited="true" ctrlrange="-100 100" />
+    <motor name="ljoint7_torque" joint="ljoint7" ctrllimited="true" ctrlrange="-100 100" />
+    <motor name="rjoint1_torque" joint="rjoint1" ctrllimited="true" ctrlrange="-300 300" />
+    <motor name="rjoint2_torque" joint="rjoint2" ctrllimited="true" ctrlrange="-300 300" />
+    <motor name="rjoint3_torque" joint="rjoint3" ctrllimited="true" ctrlrange="-200 200" />
+    <motor name="rjoint4_torque" joint="rjoint4" ctrllimited="true" ctrlrange="-200 200" />
+    <motor name="rjoint5_torque" joint="rjoint5" ctrllimited="true" ctrlrange="-100 100" />
+    <motor name="rjoint6_torque" joint="rjoint6" ctrllimited="true" ctrlrange="-100 100" />
+    <motor name="rjoint7_torque" joint="rjoint7" ctrllimited="true" ctrlrange="-100 100" />
+  </actuator>
+</mujoco>

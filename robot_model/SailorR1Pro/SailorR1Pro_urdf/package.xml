@@ -1,0 +1,18 @@
+<package format="2">
+  <name>sailorr1pro_description</name>
+  <version>1.0.0</version>
+  <description>URDF, meshes and RViz display launch files for Sailor R1 Pro.</description>
+  <maintainer email="maintainer@example.com">Sailor R1 Pro Maintainer</maintainer>
+  <license>BSD</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
